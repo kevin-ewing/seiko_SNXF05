@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fullscreen 3D watch viewer."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23101822'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23a7b4c8'/%3E%3C/svg%3E" />
+    <title>Watch 3D Viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewer-canvas" aria-label="3D watch viewer"></canvas>
+
+      <div id="loading-overlay">
+        <div class="loading-card">
+          <div id="loading-logo" aria-hidden="true">
+            <div class="logo-layer logo-base"></div>
+            <div class="logo-layer logo-fill-mask">
+              <div id="loading-logo-fill" class="logo-fill-progress"></div>
+            </div>
+          </div>
+          <p id="progress-text" aria-live="polite">Loading 0%</p>
+        </div>
+      </div>
+
+      <p id="hint-text" class="hint-hidden">Drag to orbit | Scroll or pinch to zoom</p>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

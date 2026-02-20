@@ -1,0 +1,147 @@
+:root {
+  --bg: #ffffff;
+  --ink: #171717;
+  --muted: #767676;
+  --track: #e8e8e8;
+  --bar: #121212;
+  --hint-bg: rgba(255, 255, 255, 0.92);
+  --hint-border: rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Manrope, "Helvetica Neue", sans-serif;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#viewer-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity 350ms ease;
+}
+
+#loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-card {
+  width: min(300px, 84vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+#loading-logo {
+  position: relative;
+  width: min(260px, 72vw);
+  aspect-ratio: 2500 / 492;
+}
+
+.logo-layer {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: url("./resources/seiko_logo.svg");
+  mask-image: url("./resources/seiko_logo.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.logo-base {
+  background: #b8b8b8;
+}
+
+.logo-fill-mask {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.logo-fill-progress {
+  background: #101010;
+  width: 0;
+  height: 100%;
+  transition: width 80ms linear;
+}
+
+#progress-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#hint-text {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  z-index: 5;
+  margin: 0;
+  transform: translateX(-50%);
+  border: 1px solid var(--hint-border);
+  background: var(--hint-bg);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.52rem 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(6px);
+  transition: opacity 240ms ease;
+}
+
+.hint-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hint-visible {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  #hint-text {
+    max-width: calc(100vw - 1.2rem);
+    text-align: center;
+    border-radius: 14px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+}
